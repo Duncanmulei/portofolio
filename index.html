@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duncan Mulei · IT Support & Systems Administration</title>
+<meta name="description" content="Duncan (Dun) Mulei is a computer science graduate and IT support / systems administrator based in Kenya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#f5d76e;--ink:#f4f1ec;--muted:rgba(244,241,236,.76)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{background:#0a0c18;color:var(--ink);font:400 1.05rem/1.7 "Hanken Grotesk",system-ui,sans-serif;transition:--accent .8s}
+/* backgrounds: one fixed layer per section, cross-faded */
+.bg{position:fixed;inset:0;z-index:-2;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease;will-change:opacity,transform}
+.bg.on{opacity:1;animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.1) translateX(-1.5%)}}
+.scrim{position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,8,18,.82) 0,rgba(6,8,18,.6) 45%,rgba(6,8,18,.05) 80%)}
+section{min-height:100vh;display:flex;align-items:center;padding:6rem clamp(1.4rem,7vw,7rem);scroll-snap-align:start}
+.wrap{max-width:38rem}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.02em;line-height:1.1}
+h1{font-size:clamp(2.8rem,8.5vw,6.2rem)}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:1.4rem;padding-bottom:.9rem;border-bottom:2px solid var(--accent);display:inline-block;transition:border-color .8s}
+h3{font-size:1.15rem;font-weight:500;margin-bottom:.2rem}
+p{color:var(--muted);margin-bottom:1rem}
+.role{font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--accent);min-height:2.2em;margin:1.2rem 0 1rem;transition:color .8s}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* the one orchestrated moment: name letters rise in on load */
+.name span{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms + 200ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.fade{opacity:0;animation:rise .9s ease forwards}
+.cta{display:inline-block;margin-top:1.2rem;padding:.8rem 1.6rem;border:1.5px solid var(--accent);color:var(--ink);text-decoration:none;font-weight:600;transition:background .25s,color .25s}
+.cta:hover,.cta:focus-visible{background:var(--accent);color:#10121c}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* experience + projects: expand on click */
+.item{border-top:1px solid rgba(255,255,255,.22);padding:1rem 0}
+.item button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;width:100%}
+.item button::after{content:"+";color:var(--accent);font-size:1.5rem;line-height:1;transition:transform .3s}
+.item.open button::after{transform:rotate(45deg)}
+.item .when{color:var(--accent);font-size:.9rem}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.more>div{overflow:hidden}
+.item.open .more{grid-template-rows:1fr}
+.more p{margin:.7rem 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;padding:0;margin-top:1.6rem}
+.chips li{padding:.3rem .85rem;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:.92rem;transition:border-color .25s,background .25s}
+.chips li:hover{border-color:var(--accent);background:rgba(255,255,255,.08)}
+.links{display:flex;flex-direction:column;gap:.6rem;margin-top:1.4rem}
+.links a{color:var(--ink);text-decoration:none;font-size:1.2rem;border-bottom:1px solid transparent;width:max-content;transition:border-color .25s,color .25s}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.4rem,7vw,7rem);background:linear-gradient(rgba(6,8,18,.7),transparent)}
+nav b{font-family:Cinzel,serif;letter-spacing:.06em}
+nav ul{display:flex;gap:1.4rem;list-style:none;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem;opacity:.8;transition:opacity .2s}
+nav a:hover{opacity:1}
+@media(max-width:640px){nav ul{display:none}.scrim{background:linear-gradient(180deg,rgba(6,8,18,.78),rgba(6,8,18,.7))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bg.on{animation:none}.name span,.fade{animation:none;opacity:1;transform:none}.caret{animation:none}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="bg" style="background-image:url(images/parthenon.jpg)" data-for="home"></div>
+<div class="bg" style="background-image:url(images/arch.jpg)" data-for="about"></div>
+<div class="bg" style="background-image:url(images/colosseum.jpg)" data-for="work"></div>
+<div class="bg" style="background-image:url(images/statue.jpg)" data-for="projects"></div>
+<div class="bg" style="background-image:url(images/aqueduct.jpg)" data-for="contact"></div>
+<div class="scrim"></div>
+
+<nav>
+  <b>DM</b>
+  <ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<main>
+<section id="home" data-accent="#f5d76e">
+  <div class="wrap">
+    <h1 class="name" aria-label="Duncan Mulei"></h1>
+    <p class="role"><span id="role"></span><span class="caret"></span></p>
+    <p class="fade" style="animation-delay:1.4s">Computer science graduate in Kenya. I keep systems running, help people get unstuck, and build web apps on the side.</p>
+    <a class="cta fade" style="animation-delay:1.6s" href="#work">See my work</a>
+  </div>
+</section>
+
+<section id="about" data-accent="#cfd9ea">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>I studied computer science and work in IT support and systems administration: troubleshooting, user support, and keeping networks and machines healthy.</p>
+    <p>Outside the day job I build full-stack projects and run Legacy Cooking Gas, a cooking gas distribution business. I'm also studying cybersecurity to deepen the security side of my work.</p>
+    <ul class="chips" aria-label="Skills">
+      <li>React.js</li><li>Node.js</li><li>JavaScript</li><li>Python</li><li>PHP</li><li>SQL</li><li>Docker</li><li>Linux</li>
+    </ul>
+  </div>
+</section>
+
+<section id="work" data-accent="#ffb199">
+  <div class="wrap">
+    <h2>Work</h2>
+    <div class="item"><button aria-expanded="false"><span><h3>IT Support / Systems Administration</h3><span class="when">Safal MTTI (Mabati Technical Training Institute)</span></span></button>
+      <div class="more"><div><p>Day-to-day support for users and systems: fixing hardware and software issues, maintaining machines and networks, and keeping services available.</p></div></div></div>
+    <div class="item"><button aria-expanded="false"><span><h3>Founder, Legacy Cooking Gas</h3><span class="when">Cooking gas distribution</span></span></button>
+      <div class="more"><div><p>I run a cooking gas distribution business alongside my IT work, handling operations, customers and the tools that keep records straight.</p></div></div></div>
+    <div class="item"><button aria-expanded="false"><span><h3>Cybersecurity course</h3><span class="when">Coursera, Nov 2026 to present</span></span></button>
+      <div class="more"><div><p>Ongoing online training in cybersecurity, building on my systems administration background.</p></div></div></div>
+  </div>
+</section>
+
+<section id="projects" data-accent="#ffb3dc">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="item"><button aria-expanded="false"><span><h3>Car rental management system</h3><span class="when">Final-year project</span></span></button>
+      <div class="more"><div><p>A web system for managing a car rental business, built as my computer science final-year project.</p></div></div></div>
+    <div class="item"><button aria-expanded="false"><span><h3>This portfolio</h3><span class="when">HTML, CSS, JavaScript, hosted on Vercel</span></span></button>
+      <div class="more"><div><p>Static site with halftone ruins backgrounds that change as you scroll.</p></div></div></div>
+  </div>
+</section>
+
+<section id="contact" data-accent="#d6c4ff">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Need IT support, a web app, or just want to talk tech? Reach out.</p>
+    <div class="links">
+      <!-- Replace these three links with your own details -->
+      <a href="mailto:you@example.com">you@example.com</a>
+      <a href="https://github.com/your-username" rel="noopener">github.com/your-username</a>
+      <a href="https://www.linkedin.com/in/your-username" rel="noopener">linkedin.com/in/your-username</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+// name letters (orchestrated load sequence)
+const nm=document.querySelector(".name");
+[..."Duncan Mulei"].forEach((c,i)=>{const s=document.createElement("span");s.style.setProperty("--i",i);s.textContent=c===" "?"\u00a0":c;s.setAttribute("aria-hidden","true");nm.appendChild(s)});
+
+// typed role
+const roles=["IT Support Specialist","Systems Administrator","Full-stack Developer","Cybersecurity Learner"];
+const el=document.getElementById("role");let r=0,i=0,del=false;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function type(){
+  const w=roles[r];
+  if(still){el.textContent=roles[0];return}
+  el.textContent=w.slice(0,i);
+  if(!del&&i===w.length){del=true;return setTimeout(type,1600)}
+  if(del&&i===0){del=false;r=(r+1)%roles.length}
+  i+=del?-1:1;setTimeout(type,del?35:70);
+}
+setTimeout(type,1300);
+
+// scroll: switch background + accent colour
+const bgs=[...document.querySelectorAll(".bg")];
+const show=id=>bgs.forEach(b=>b.classList.toggle("on",b.dataset.for===id));
+show("home");
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){show(e.target.id);document.documentElement.style.setProperty("--accent",e.target.dataset.accent)}
+}),{threshold:.55});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+
+// expandable items
+document.querySelectorAll(".item button").forEach(b=>b.addEventListener("click",()=>{
+  const it=b.parentElement,o=it.classList.toggle("open");b.setAttribute("aria-expanded",o);
+}));
+</script>
+</body>
+</html>
